@@ -81,6 +81,9 @@ class Car extends Model implements KeywordSearchable
 
 Note: The package registers a secure in-database Scout engine under the `keyword` driver.
 Implementing `getSearchableFields()` is required for searchable models.
+Search and query callbacks are additive, with each callback's predicates grouped before keyword constraints are applied.
+The engine supports Scout's default, `onlyTrashed`, and `withTrashed` soft-delete modes while preserving model scopes.
+Keep tenant isolation in non-removable Eloquent global scopes or enforce authorization independently before returning search results.
 
 ### Database Traits
 
